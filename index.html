@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creativuss — Estratégia Criativa, Comunicação e Soluções Digitais</title>
+    <meta name="description" content="Transformamos projectos em realidade. Agência angolana de estratégia criativa, comunicação visual, branding e soluções digitais.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cobalt: {
+                            DEFAULT: '#0B35E8',
+                            50: '#F5F7FF',
+                            100: '#EBF0FF',
+                            200: '#D1DCFF',
+                            500: '#1038EB',
+                            600: '#0B35E8',
+                            700: '#0827B0',
+                            900: '#06186B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados e animações da Creativuss */
+        :root {
+            --cobalt-primary: #0B35E8;
+            --cobalt-secondary: #1038EB;
+            --cobalt-deep: #06186B;
+            --bg-soft: #F5F7FF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #0F172A;
+            background-color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Animação suave de rotação do círculo Enso */
+        @keyframes slowSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .enso-spin {
+            animation: slowSpin 48s linear infinite;
+            transform-origin: center;
+        }
+
+        .enso-spin-reverse {
+            animation: slowSpin 64s linear infinite reverse;
+            transform-origin: center;
+        }
+
+        /* Animações de Reveal ao fazer Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Barra de progresso de leitura no topo */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0B35E8, #3B82F6);
+            z-index: 100;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Estilo de vidro na Navbar */
+        .navbar-glass {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(11, 53, 232, 0.08);
+        }
+
+        /* Transições das barras do Dashboard Brand Room */
+        .chart-bar {
+            transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F7FF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0B35E8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cobalt-600 selection:text-white">
+
+    <!-- Barra de progresso de scroll -->
+    <div id="scroll-progress" style="width: 0%;"></div>
+
+    <!-- =========================================================
+         1. NAVEGAÇÃO SUPERIOR (NAVBAR)
+    ========================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 navbar-glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logótipo Creativuss com Ícone Enso -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 relative flex items-center justify-center">
+                        <!-- SVG Círculo Pincelado Estilo Enso -->
+                        <svg viewBox="0 0 120 120" class="w-full h-full text-cobalt-600 transition-transform duration-500 group-hover:rotate-45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M98.5 34.2C89.2 19.6 72.8 10 54.2 10C25.4 10 2 33.4 2 62.2C2 91 25.4 114.4 54.2 114.4C81.8 114.4 104.4 93.1 106.3 66" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+                            <path d="M93.8 29.5C83.5 17.8 68.4 12.2 52.8 13.5C27.5 15.6 8.2 37.2 8.2 62.5C8.2 88.2 29.1 109.1 54.8 109.1C79.4 109.1 99.6 90 101.2 65.8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="180 12 45 8"/>
+                            <path d="M101.5 39.8C104.2 45.4 106.1 51.5 106.8 57.9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="font-display font-extrabold text-2xl tracking-tight text-slate-900">
+                        Creativuss<span class="text-cobalt-600">.</span>
+                    </span>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#quem-somos" class="hover:text-cobalt-600 transition-colors">Quem Somos</a>
+                    <a href="#servicos" class="hover:text-cobalt-600 transition-colors">Serviços</a>
+                    <a href="#projectos" class="hover:text-cobalt-600 transition-colors">Projectos</a>
+                    <a href="#processo" class="hover:text-cobalt-600 transition-colors">Processo</a>
+                    <a href="#pacotes" class="hover:text-cobalt-600 transition-colors">Pacotes</a>
+                    <a href="#brand-room" class="hover:text-cobalt-600 transition-colors flex items-center gap-1.5">
+                        Brand Room
+                        <span class="w-2 h-2 rounded-full bg-cobalt-600 animate-pulse"></span>
+                    </a>
+                    <a href="#mercados" class="hover:text-cobalt-600 transition-colors">Mercados</a>
+                </nav>
+
+                <!-- Botão CTA & Trigger Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#contacto" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-cobalt-600 hover:bg-cobalt-900 transition-all shadow-md shadow-cobalt-600/20 hover:shadow-lg hover:-translate-y-0.5">
+                        Pedir Proposta
+                    </a>
+                    
+                    <!-- Botão Menu Mobile -->
+                    <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-cobalt-50 hover:text-cobalt-600 focus:outline-none transition-colors" aria-label="Abrir menu">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-6 shadow-xl">
+            <div class="flex flex-col space-y-2">
+                <a href="#quem-somos" class="mobile-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-cobalt-50 hover:text-cobalt-600">Quem Somos</a>
+                <a href="#servicos" class="mobile-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-cobalt-50 hover:text-cobalt-600">Serviços</a>
+                <a href="#projectos" class="mobile-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-cobalt-50 hover:text-cobalt-600">Projectos & Casos</a>
+                <a href="#processo" class="mobile-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-cobalt-50 hover:text-cobalt-600">Processo</a>
+                <a href="#pacotes" class="mobile-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-cobalt-50 hover:text-cobalt-600">Pacotes</a>
+                <a href="#brand-room" class="mobile-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-cobalt-50 hover:text-cobalt-600">Creativuss Brand Room</a>
+                <a href="#mercados" class="mobile-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-cobalt-50 hover:text-cobalt-600">Mercados</a>
+                <div class="pt-2">
+                    <a href="#contacto" class="mobile-link block w-full text-center px-5 py-3.5 rounded-full text-base font-semibold text-white bg-cobalt-600 hover:bg-cobalt-900">
+                        Pedir Proposta
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         2. HERO SECTION
+    ========================================================== -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-gradient-to-b from-cobalt-50/70 via-white to-white">
+        <!-- Elemento Decorativo de Fundo -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-cobalt-600/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-32 w-80 h-80 bg-cobalt-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Coluna Esquerda: Copy Principal -->
+                <div class="lg:col-span-7 text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cobalt-100/80 border border-cobalt-200 text-cobalt-700 text-xs font-bold uppercase tracking-wider mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cobalt-600"></span>
+                        Portefólio & Estratégia 2026 • Luanda, Angola
+                    </div>
+                    
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-900 leading-[1.1] tracking-tight mb-6">
+                        Transformamos projectos em <span class="text-cobalt-600 relative inline-block">
+                            realidade.
+                            <svg class="absolute -bottom-2 left-0 w-full h-3 text-cobalt-200 -z-10" viewBox="0 0 200 12" fill="none">
+                                <path d="M2 9C55 3 145 2 198 8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mb-8">
+                        Estratégia criativa, comunicação visual, branding e soluções digitais para marcas que querem crescer com consistência e resultados mensuráveis.
+                    </p>
+                    
+                    <!-- Botões de Acção -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12">
+                        <a href="#servicos" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-base font-semibold text-white bg-cobalt-600 hover:bg-cobalt-900 transition-all shadow-lg shadow-cobalt-600/25 hover:-translate-y-0.5">
+                            Explorar Serviços
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                        <a href="#contacto" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-base font-semibold text-cobalt-900 bg-white border-2 border-slate-200 hover:border-cobalt-600 hover:text-cobalt-600 transition-all">
+                            Pedir Proposta
+                        </a>
+                    </div>
+
+                    <!-- Destaques Rápidos -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-slate-100 max-w-xl">
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-cobalt-600">05</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Pilares integrados</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">100%</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Foco em resultados</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-cobalt-600">24/7</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Creativuss Brand Room</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Composição Visual com Círculo Enso -->
+                <div class="lg:col-span-5 relative flex items-center justify-center">
+                    <div class="relative w-full max-w-md aspect-square flex items-center justify-center">
+                        <!-- Círculo Enso Gigante Animado -->
+                        <svg viewBox="0 0 400 400" class="w-full h-full text-cobalt-600 enso-spin" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M332 112C301 62 246 30 183 30C85 30 6 109 6 207C6 305 85 384 183 384C277 384 354 311 360 219" stroke="currentColor" stroke-width="18" stroke-linecap="round"/>
+                            <path d="M316 96C281 56 230 37 177 42C91 49 26 122 26 208C26 295 97 366 184 366C268 366 336 301 342 218" stroke="#1038EB" stroke-width="7" stroke-linecap="round" stroke-dasharray="380 28 110 18"/>
+                            <path d="M342 132C351 151 358 171 360 193" stroke="#06186B" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M300 84C268 52 224 34 176 35" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+
+                        <!-- Cartão Central Flutuante -->
+                        <div class="absolute inset-0 flex items-center justify-center p-8">
+                            <div class="bg-white/95 backdrop-blur-md border border-cobalt-100 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-cobalt-900/10 text-center max-w-[260px] transform transition-transform hover:scale-105">
+                                <div class="w-12 h-12 rounded-2xl bg-cobalt-600 text-white flex items-center justify-center mx-auto mb-4 shadow-md shadow-cobalt-600/30">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                </div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-cobalt-600 mb-1">Propósito</p>
+                                <p class="font-display font-bold text-slate-900 text-base leading-snug">
+                                    "Transformar ideias em projectos concretos."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Badges Flutuantes -->
+                        <div class="hidden sm:flex items-center gap-2.5 bg-cobalt-900 text-white px-4 py-2.5 rounded-2xl shadow-xl absolute top-6 -left-4 animate-bounce" style="animation-duration: 4s;">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            <span class="text-xs font-semibold">Estratégia antes da estética</span>
+                        </div>
+
+                        <div class="hidden sm:flex items-center gap-2.5 bg-white border border-slate-100 text-slate-800 px-4 py-2.5 rounded-2xl shadow-xl absolute bottom-8 -right-2">
+                            <span class="text-cobalt-600 font-display font-extrabold text-sm">IA +</span>
+                            <span class="text-xs font-semibold">Decisão criativa humana</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. QUEM SOMOS & DIFERENCIAL (SECÇÃO 01)
+    ========================================================== -->
+    <section id="quem-somos" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho da Secção -->
+            <div class="reveal max-w-3xl mb-16">
+                <div class="flex items-center gap-3 text-cobalt-600 font-display font-bold text-sm tracking-widest uppercase mb-3">
+                    <span class="px-2.5 py-1 rounded-md bg-cobalt-50">01</span>
+                    <span>A Creativuss • Identidade Empresarial</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight mb-6">
+                    Mais do que estética: criamos marcas relevantes com propósito comercial.
+                </h2>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    Somos uma agência angolana de estratégia criativa, comunicação, marketing e soluções digitais. Ajudamos empresas, instituições e empreendedores a construírem marcas sólidas, comunicarem melhor e crescerem de forma sustentável.
+                </p>
+            </div>
+
+            <!-- Propósito, Missão & Visão + Diagrama de Diferencial -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 items-stretch">
+                
+                <!-- Esquerda: Propósito, Missão e Visão -->
+                <div class="lg:col-span-6 flex flex-col justify-between gap-6 reveal">
+                    <div class="p-7 rounded-3xl bg-cobalt-50 border border-cobalt-100/80 transition-all hover:shadow-md">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-8 h-8 rounded-full bg-cobalt-600 text-white font-display font-bold text-xs flex items-center justify-center">01</span>
+                            <h3 class="font-display font-bold text-xl text-slate-900">Propósito</h3>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed pl-11">
+                            Transformar ideias em projectos concretos, utilizando criatividade, estratégia e tecnologia.
+                        </p>
+                    </div>
+
+                    <div class="p-7 rounded-3xl bg-cobalt-50 border border-cobalt-100/80 transition-all hover:shadow-md">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-8 h-8 rounded-full bg-cobalt-600 text-white font-display font-bold text-xs flex items-center justify-center">02</span>
+                            <h3 class="font-display font-bold text-xl text-slate-900">Missão</h3>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed pl-11">
+                            Desenvolver soluções criativas e digitais que permitam aos nossos clientes comunicar melhor, fortalecer as suas marcas e crescer de forma sustentável.
+                        </p>
+                    </div>
+
+                    <div class="p-7 rounded-3xl bg-cobalt-50 border border-cobalt-100/80 transition-all hover:shadow-md">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-8 h-8 rounded-full bg-cobalt-600 text-white font-display font-bold text-xs flex items-center justify-center">03</span>
+                            <h3 class="font-display font-bold text-xl text-slate-900">Visão</h3>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed pl-11">
+                            Ser uma referência angolana no sector criativo e digital, com capacidade de desenvolver projectos e estabelecer parcerias nos mercados internacionais.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Direita: O Nosso Diferencial (3 Círculos Intersectados) -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="h-full rounded-3xl bg-cobalt-900 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-cobalt-600/30 blur-2xl pointer-events-none"></div>
+                        
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-cobalt-200 text-xs font-bold uppercase tracking-wider mb-4">
+                                O Nosso Diferencial
+                            </span>
+                            <h3 class="font-display font-bold text-2xl sm:text-3xl mb-3">
+                                Não criamos só porque fica bonito.
+                            </h3>
+                            <p class="text-cobalt-100 text-base leading-relaxed">
+                                Sabemos exactamente porque criamos e qual o resultado comercial que pretendemos alcançar através da união de três forças:
+                            </p>
+                        </div>
+
+                        <!-- Diagrama Venn Interactivo/Visual -->
+                        <div class="my-8 relative flex flex-col items-center justify-center">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
+                                <div class="p-4 rounded-2xl bg-cobalt-600/80 border border-white/15 backdrop-blur-sm text-center">
+                                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center mx-auto mb-2.5">
+                                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                                    </div>
+                                    <p class="font-display font-bold text-sm">Criatividade</p>
+                                    <p class="text-xs text-cobalt-200 mt-1">Estética com identidade</p>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-cobalt-500/80 border border-white/15 backdrop-blur-sm text-center">
+                                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center mx-auto mb-2.5">
+                                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                                    </div>
+                                    <p class="font-display font-bold text-sm">Pensamento Empresarial</p>
+                                    <p class="text-xs text-cobalt-200 mt-1">Foco em vendas e retorno</p>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-indigo-600/80 border border-white/15 backdrop-blur-sm text-center">
+                                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center mx-auto mb-2.5">
+                                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                    </div>
+                                    <p class="font-display font-bold text-sm">Capacidade Tecnológica</p>
+                                    <p class="text-xs text-cobalt-200 mt-1">IA, Web e Dados</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-cobalt-200">
+                            <span>Posicionamento:</span>
+                            <div class="flex gap-2 font-semibold text-white">
+                                <span class="px-3 py-1 rounded-full bg-white/10">Acessível</span>
+                                <span class="px-3 py-1 rounded-full bg-white/10">Profissional</span>
+                                <span class="px-3 py-1 rounded-full bg-white/10">Estratégica</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Os 6 Valores -->
+            <div class="reveal">
+                <h3 class="font-display font-bold text-xl text-slate-900 mb-6">Os Nossos Valores</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <!-- Valor 1 -->
+                    <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-cobalt-200 hover:bg-cobalt-50/50 transition-all group">
+                        <svg viewBox="0 0 40 40" class="w-8 h-8 text-cobalt-600 mb-3 group-hover:rotate-45 transition-transform" fill="none">
+                            <path d="M33 11C30 6 24 3 18 3C8.5 3 1 10.5 1 20C1 29.5 8.5 37 18 37C27 37 34.5 30 35 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <h4 class="font-display font-bold text-base text-slate-900 mb-1">Criatividade</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Procurar soluções diferentes e relevantes.</p>
+                    </div>
+                    <!-- Valor 2 -->
+                    <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-cobalt-200 hover:bg-cobalt-50/50 transition-all group">
+                        <svg viewBox="0 0 40 40" class="w-8 h-8 text-cobalt-600 mb-3 group-hover:rotate-45 transition-transform" fill="none">
+                            <path d="M33 11C30 6 24 3 18 3C8.5 3 1 10.5 1 20C1 29.5 8.5 37 18 37C27 37 34.5 30 35 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <h4 class="font-display font-bold text-base text-slate-900 mb-1">Estratégia</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Trabalhar com objectivos claros em cada projecto.</p>
+                    </div>
+                    <!-- Valor 3 -->
+                    <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-cobalt-200 hover:bg-cobalt-50/50 transition-all group">
+                        <svg viewBox="0 0 40 40" class="w-8 h-8 text-cobalt-600 mb-3 group-hover:rotate-45 transition-transform" fill="none">
+                            <path d="M33 11C30 6 24 3 18 3C8.5 3 1 10.5 1 20C1 29.5 8.5 37 18 37C27 37 34.5 30 35 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <h4 class="font-display font-bold text-base text-slate-900 mb-1">Inovação</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Explorar novas tecnologias e metodologias.</p>
+                    </div>
+                    <!-- Valor 4 -->
+                    <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-cobalt-200 hover:bg-cobalt-50/50 transition-all group">
+                        <svg viewBox="0 0 40 40" class="w-8 h-8 text-cobalt-600 mb-3 group-hover:rotate-45 transition-transform" fill="none">
+                            <path d="M33 11C30 6 24 3 18 3C8.5 3 1 10.5 1 20C1 29.5 8.5 37 18 37C27 37 34.5 30 35 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <h4 class="font-display font-bold text-base text-slate-900 mb-1">Excelência</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Valorizar a qualidade em cada entrega.</p>
+                    </div>
+                    <!-- Valor 5 -->
+                    <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-cobalt-200 hover:bg-cobalt-50/50 transition-all group">
+                        <svg viewBox="0 0 40 40" class="w-8 h-8 text-cobalt-600 mb-3 group-hover:rotate-45 transition-transform" fill="none">
+                            <path d="M33 11C30 6 24 3 18 3C8.5 3 1 10.5 1 20C1 29.5 8.5 37 18 37C27 37 34.5 30 35 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <h4 class="font-display font-bold text-base text-slate-900 mb-1">Integridade</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Construir relações transparentes.</p>
+                    </div>
+                    <!-- Valor 6 -->
+                    <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-cobalt-200 hover:bg-cobalt-50/50 transition-all group">
+                        <svg viewBox="0 0 40 40" class="w-8 h-8 text-cobalt-600 mb-3 group-hover:rotate-45 transition-transform" fill="none">
+                            <path d="M33 11C30 6 24 3 18 3C8.5 3 1 10.5 1 20C1 29.5 8.5 37 18 37C27 37 34.5 30 35 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <h4 class="font-display font-bold text-base text-slate-900 mb-1">Evolução</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Aprender, adaptar e melhorar continuamente.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. CINCO ÁREAS / SERVIÇOS INTERACTIVOS (SECÇÃO 02)
+    ========================================================== -->
+    <section id="servicos" class="py-20 lg:py-28 bg-cobalt-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <div class="flex items-center gap-3 text-cobalt-600 font-display font-bold text-sm tracking-widest uppercase mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-white">02</span>
+                        <span>Portefólio de Serviços</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight">
+                        Cinco áreas, uma só agência.
+                    </h2>
+                </div>
+                <p class="text-slate-600 max-w-md text-sm sm:text-base">
+                    Começamos pelo que precisas agora e crescemos contigo: podes contratar uma área específica ou combinar várias.
+                </p>
+            </div>
+
+            <!-- Botões de Navegação das 5 Áreas (Tabs) -->
+            <div class="reveal grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8" id="service-tabs">
+                <button type="button" data-service="0" class="service-tab-btn active-tab text-left p-4 sm:p-5 rounded-2xl bg-cobalt-600 text-white shadow-lg shadow-cobalt-600/20 transition-all border border-cobalt-600">
+                    <span class="inline-block font-display font-extrabold text-xs px-2.5 py-0.5 rounded-full bg-white/20 mb-2">01</span>
+                    <h3 class="font-display font-bold text-sm sm:text-base leading-snug">Branding & Design</h3>
+                </button>
+
+                <button type="button" data-service="1" class="service-tab-btn text-left p-4 sm:p-5 rounded-2xl bg-white text-slate-800 hover:border-cobalt-300 transition-all border border-slate-200/80">
+                    <span class="inline-block font-display font-extrabold text-xs px-2.5 py-0.5 rounded-full bg-cobalt-50 text-cobalt-600 mb-2">02</span>
+                    <h3 class="font-display font-bold text-sm sm:text-base leading-snug">Marketing & Digital</h3>
+                </button>
+
+                <button type="button" data-service="2" class="service-tab-btn text-left p-4 sm:p-5 rounded-2xl bg-white text-slate-800 hover:border-cobalt-300 transition-all border border-slate-200/80">
+                    <span class="inline-block font-display font-extrabold text-xs px-2.5 py-0.5 rounded-full bg-cobalt-50 text-cobalt-600 mb-2">03</span>
+                    <h3 class="font-display font-bold text-sm sm:text-base leading-snug">Creative Production</h3>
+                </button>
+
+                <button type="button" data-service="3" class="service-tab-btn text-left p-4 sm:p-5 rounded-2xl bg-white text-slate-800 hover:border-cobalt-300 transition-all border border-slate-200/80">
+                    <span class="inline-block font-display font-extrabold text-xs px-2.5 py-0.5 rounded-full bg-cobalt-50 text-cobalt-600 mb-2">04</span>
+                    <h3 class="font-display font-bold text-sm sm:text-base leading-snug">Digital Experience</h3>
+                </button>
+
+                <button type="button" data-service="4" class="service-tab-btn col-span-2 sm:col-span-1 text-left p-4 sm:p-5 rounded-2xl bg-white text-slate-800 hover:border-cobalt-300 transition-all border border-slate-200/80">
+                    <span class="inline-block font-display font-extrabold text-xs px-2.5 py-0.5 rounded-full bg-cobalt-50 text-cobalt-600 mb-2">05</span>
+                    <h3 class="font-display font-bold text-sm sm:text-base leading-snug">Strategy & Intelligence</h3>
+                </button>
+            </div>
+
+            <!-- Painel de Conteúdo Dinâmico do Serviço Seleccionado -->
+            <div class="reveal bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl shadow-slate-200/50 border border-slate-100" id="service-detail-card">
+                <!-- Preenchido via JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4B. PROJECTOS & CASOS DE ESTUDO (SECÇÃO 03)
+    ========================================================== -->
+    <section id="projectos" class="py-20 lg:py-28 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Cabeçalho da Secção -->
+            <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div class="max-w-2xl">
+                    <div class="flex items-center gap-3 text-cobalt-600 font-display font-bold text-sm tracking-widest uppercase mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-cobalt-50">03</span>
+                        <span>Projectos & Casos de Estudo</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight">
+                        Ideias transformadas em resultados reais.
+                    </h2>
+                </div>
+                <p class="text-slate-600 max-w-md text-sm sm:text-base">
+                    Conhece como aplicamos estratégia, design e tecnologia para digitalizar negócios locais e aumentar a conversão de clientes.
+                </p>
+            </div>
+
+            <!-- Caso de Estudo Principal: Afrodite — Tranças ao Domicílio -->
+            <div class="reveal rounded-3xl bg-cobalt-50/60 border border-cobalt-100 p-6 sm:p-10 lg:p-12 shadow-xl shadow-slate-200/40 mb-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                    <!-- Esquerda: Mockup Visual Fiel à Identidade Escura & Dourada da Afrodite -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl overflow-hidden shadow-2xl border border-[#D4AF37]/30 bg-[#110A0C] text-white">
+                            <!-- Barra Superior Estilo Browser -->
+                            <div class="bg-[#1C1114] px-4 py-3 border-b border-[#D4AF37]/20 flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                                </div>
+                                <a href="https://afrodite-trancas.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-[#F3E5AB]/80 hover:text-[#D4AF37] bg-[#110A0C] px-3 py-1 rounded-full border border-[#D4AF37]/20 transition-colors">
+                                    🔒 afrodite-trancas.vercel.app
+                                </a>
+                                <span class="w-8"></span>
+                            </div>
+
+                            <!-- Conteúdo Visual do Preview Afrodite -->
+                            <div class="p-6 sm:p-8 relative overflow-hidden">
+                                <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#D4AF37]/10 blur-2xl pointer-events-none"></div>
+                                
+                                <!-- Mini Navbar Afrodite -->
+                                <div class="flex items-center justify-between pb-5 mb-6 border-b border-[#D4AF37]/15">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-full bg-[#1C1114] border border-[#D4AF37]/50 flex items-center justify-center text-[#D4AF37]">
+                                            <svg viewBox="0 0 100 100" class="w-6 h-6" fill="none">
+                                                <path d="M52 10C73 12 88 30 87 52C86 71 73 86 55 90" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                                <path d="M31 27L27 16L37 22L44 12L51 22L61 16L57 27H31Z" fill="currentColor"/>
+                                                <path d="M47 31C53 31 58 35 59 41L62 47L59 50C59 54 58 58 55 60C52 62 48 63 45 66L42 75C34 70 27 61 27 49C27 38 36 31 47 31Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2.5"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <span class="font-display font-bold text-base tracking-wide text-[#F3E5AB] block leading-none">Afrodite</span>
+                                            <span class="text-[9px] uppercase tracking-[0.2em] text-stone-400">Tranças ao Domicílio</span>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full text-[10px] font-bold bg-[#D4AF37] text-[#110A0C]">
+                                        Agendar Online
+                                    </span>
+                                </div>
+
+                                <!-- Hero & Mini Cartões do Catálogo -->
+                                <div class="space-y-4">
+                                    <div>
+                                        <span class="inline-block text-[10px] font-semibold uppercase tracking-wider text-[#D4AF37] mb-1">
+                                            Atendimento Exclusivo • Luanda
+                                        </span>
+                                        <h4 class="font-display font-bold text-xl sm:text-2xl text-white leading-snug">
+                                            Tranças que realçam a tua beleza — no conforto da tua casa.
+                                        </h4>
+                                    </div>
+
+                                    <!-- Simulação de 2 Estilos com Preços em Kz -->
+                                    <div class="grid grid-cols-2 gap-3 pt-2">
+                                        <div class="p-3.5 rounded-2xl bg-[#1C1114] border border-[#D4AF37]/25">
+                                            <span class="text-[10px] font-bold text-[#D4AF37] uppercase block mb-1">Mais Pedida</span>
+                                            <p class="font-semibold text-xs text-white mb-2">Box Braids Caramelo</p>
+                                            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                                                <span class="font-bold text-xs text-[#F3E5AB]">18.000 Kz</span>
+                                                <span class="text-[10px] text-emerald-400">WhatsApp ↗</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="p-3.5 rounded-2xl bg-[#1C1114] border border-[#D4AF37]/25">
+                                            <span class="text-[10px] font-bold text-stone-400 uppercase block mb-1">Sem Tensão</span>
+                                            <p class="font-semibold text-xs text-white mb-2">Boho Knotless Pretas</p>
+                                            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                                                <span class="font-bold text-xs text-[#F3E5AB]">22.000 Kz</span>
+                                                <span class="text-[10px] text-emerald-400">WhatsApp ↗</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direita: Detalhes Estratégicos & Entregáveis -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Caso Real • Digital Experience & Branding
+                        </div>
+
+                        <div>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-3">
+                                Afrodite — Tranças ao Domicílio
+                            </h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Criação de identidade visual digital, tratamento editorial e padronização fotográfica de catálogo, e plataforma web responsiva com tabela de preços em Kwanzas e agendamento directo integrado ao WhatsApp.
+                            </p>
+                        </div>
+
+                        <!-- Tags de Entregáveis -->
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Entregáveis do Projecto</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3.5 py-1.5 rounded-xl bg-white border border-cobalt-100 text-cobalt-700 text-xs font-semibold shadow-sm">
+                                    Website & Catálogo Digital
+                                </span>
+                                <span class="px-3.5 py-1.5 rounded-xl bg-white border border-cobalt-100 text-cobalt-700 text-xs font-semibold shadow-sm">
+                                    Padronização Fotográfica
+                                </span>
+                                <span class="px-3.5 py-1.5 rounded-xl bg-white border border-cobalt-100 text-cobalt-700 text-xs font-semibold shadow-sm">
+                                    Agendamento via WhatsApp
+                                </span>
+                                <span class="px-3.5 py-1.5 rounded-xl bg-white border border-cobalt-100 text-cobalt-700 text-xs font-semibold shadow-sm">
+                                    Identidade Luxo & Dourado
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Acções -->
+                        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                            <a href="https://afrodite-trancas.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-sm font-bold text-white bg-cobalt-600 hover:bg-cobalt-900 transition-all shadow-lg shadow-cobalt-600/25 hover:-translate-y-0.5">
+                                <span>Visitar Projecto Online ↗</span>
+                            </a>
+                            <button type="button" onclick="selectPackageAndScroll('04. Digital Experience (Web/Lojas)')" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full text-sm font-semibold text-cobalt-900 bg-white border border-slate-200 hover:border-cobalt-600 hover:text-cobalt-600 transition-all">
+                                Quero um site semelhante
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 2 Cartões Complementares de Portefólio -->
+            <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Cartão 1: Próximos Lançamentos -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-white border border-slate-200/80 flex flex-col justify-between hover:border-cobalt-300 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-cobalt-50 text-cobalt-600 font-display font-bold text-xs uppercase tracking-wider">
+                                Em Produção • 2026
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Comércio & Retalho</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">
+                            Catálogo E-Commerce & Identidade Visual
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Estamos a desenvolver novas soluções digitais para lojas de retalho e perfumarias em Luanda, focadas em exposição de produtos e fecho rápido de vendas online.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+                        <span>Branding + Landing Page + Tráfego</span>
+                        <span class="text-cobalt-600">Em breve no portefólio</span>
+                    </div>
+                </div>
+
+                <!-- Cartão 2: CTA O Teu Projecto Aqui -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-cobalt-900 text-white flex flex-col justify-between shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 rounded-full bg-cobalt-600/30 blur-2xl pointer-events-none"></div>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-cobalt-200 font-display font-bold text-xs uppercase tracking-wider mb-4">
+                            O Teu Projecto Aqui
+                        </span>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-2">
+                            Queres transformar a tua ideia no próximo caso de sucesso?
+                        </h3>
+                        <p class="text-sm text-cobalt-100 leading-relaxed mb-6">
+                            Criamos o website, catálogo ou identidade visual da tua marca com foco total em profissionalismo e captação de clientes.
+                        </p>
+                    </div>
+                    <div>
+                        <button type="button" onclick="selectPackageAndScroll('04. Digital Experience (Web/Lojas)')" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-full bg-white text-cobalt-900 font-bold text-sm hover:bg-cobalt-50 transition-all">
+                            Iniciar o Meu Projecto
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+5. O NOSSO PROCESSO (SECÇÃO 04)
+    ========================================================== -->
+    <section id="processo" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-flex items-center gap-2 text-cobalt-600 font-display font-bold text-sm tracking-widest uppercase mb-3">
+                    <span class="px-2.5 py-1 rounded-md bg-cobalt-50">04</span>
+                    <span>O Nosso Processo</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight mb-4">
+                    Cinco passos claros, sem surpresas.
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Do primeiro diagnóstico à análise de resultados, garantimos transparência total em cada etapa do projecto.
+                </p>
+            </div>
+
+            <!-- Timeline em 5 Passos -->
+            <div class="reveal relative">
+                <!-- Linha Conectora Desktop -->
+                <div class="hidden lg:block absolute top-10 left-10 right-10 h-0.5 bg-cobalt-100 z-0"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 relative z-10">
+                    <!-- Passo 1 -->
+                    <div class="bg-white border border-slate-100 hover:border-cobalt-600 rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-cobalt-600 text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-md shadow-cobalt-600/20 group-hover:scale-110 transition-transform">
+                            1
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Diagnóstico</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Conhecemos o teu negócio, os teus objectivos, o público-alvo e a concorrência directa.
+                        </p>
+                    </div>
+
+                    <!-- Passo 2 -->
+                    <div class="bg-white border border-slate-100 hover:border-cobalt-600 rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-cobalt-600 text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-md shadow-cobalt-600/20 group-hover:scale-110 transition-transform">
+                            2
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Estratégia</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Definimos posicionamento, prioridades de comunicação e o plano de acção prático.
+                        </p>
+                    </div>
+
+                    <!-- Passo 3 -->
+                    <div class="bg-white border border-slate-100 hover:border-cobalt-600 rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-cobalt-600 text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-md shadow-cobalt-600/20 group-hover:scale-110 transition-transform">
+                            3
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Criação</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Desenvolvemos conceitos, identidade e conteúdos. Tecnologia apoia, mas a decisão criativa é humana.
+                        </p>
+                    </div>
+
+                    <!-- Passo 4 -->
+                    <div class="bg-white border border-slate-100 hover:border-cobalt-600 rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-cobalt-600 text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-md shadow-cobalt-600/20 group-hover:scale-110 transition-transform">
+                            4
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Entrega</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Aprovas no Brand Room, ajustamos os detalhes e entregamos os materiais prontos a usar.
+                        </p>
+                    </div>
+
+                    <!-- Passo 5 -->
+                    <div class="bg-white border border-slate-100 hover:border-cobalt-600 rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all group md:col-span-2 lg:col-span-1">
+                        <div class="w-12 h-12 rounded-2xl bg-cobalt-900 text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-md group-hover:scale-110 transition-transform">
+                            5
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Resultados</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Acompanhamos o desempenho mensal e optimizamos campanhas com base em dados reais.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+6. PACOTES COMERCIAIS (SECÇÃO 05)
+    ========================================================== -->
+    <section id="pacotes" class="py-20 lg:py-28 bg-cobalt-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-flex items-center gap-2 text-cobalt-600 font-display font-bold text-sm tracking-widest uppercase mb-3">
+                    <span class="px-2.5 py-1 rounded-md bg-white">05</span>
+                    <span>Formas de Trabalhar Juntos</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight mb-4">
+                    Pacotes ajustados ao momento da tua marca.
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Escolhe um ponto de partida ou solicita um projecto pontual à medida das tuas necessidades.
+                </p>
+            </div>
+
+            <!-- 3 Cartões de Pacotes -->
+            <div class="reveal grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- PACOTE START -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-display font-extrabold text-sm tracking-wider uppercase text-cobalt-600 bg-cobalt-50 px-3.5 py-1 rounded-full">
+                                START • Presença
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-slate-900 mb-2">Presença Profissional</h3>
+                        <p class="text-sm text-slate-600 mb-6 pb-6 border-b border-slate-100">
+                            Para pequenos negócios que precisam de começar a comunicar de forma organizada e profissional.
+                        </p>
+                        <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-cobalt-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Gestão básica de redes sociais</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-cobalt-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Artes publicitárias e criativos</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-cobalt-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Calendário editorial mensal</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-cobalt-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Relatório mensal de desempenho</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectPackageAndScroll('Pacote START (Presença)')" class="w-full py-3.5 px-6 rounded-full font-semibold text-sm text-cobalt-600 bg-cobalt-50 hover:bg-cobalt-600 hover:text-white transition-all">
+                        Pedir Proposta START
+                    </button>
+                </div>
+
+                <!-- PACOTE GROW (DESTAQUE MAIS ESCOLHIDO) -->
+                <div class="bg-cobalt-900 text-white rounded-3xl p-8 border-2 border-cobalt-500 shadow-2xl shadow-cobalt-900/20 relative flex flex-col justify-between lg:-translate-y-3">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                        <span class="bg-cobalt-600 text-white text-xs font-display font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md border border-cobalt-400">
+                            ★ Mais Escolhido
+                        </span>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4 mt-2">
+                            <span class="font-display font-extrabold text-sm tracking-wider uppercase text-cobalt-200 bg-white/10 px-3.5 py-1 rounded-full">
+                                GROW • Crescimento
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white mb-2">Aceleração & Vendas</h3>
+                        <p class="text-sm text-cobalt-100 mb-6 pb-6 border-b border-white/15">
+                            Para marcas que querem aumentar a visibilidade, gerar contactos qualificados e conquistar clientes.
+                        </p>
+                        <ul class="space-y-3.5 text-sm text-white mb-8">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="font-semibold">Tudo incluído no pacote START</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Estratégia de conteúdo orientada a conversão</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Gestão de campanhas de tráfego pago</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Produção de vídeos curtos (Reels)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Análise detalhada de métricas e ROI</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectPackageAndScroll('Pacote GROW (Crescimento)')" class="w-full py-4 px-6 rounded-full font-semibold text-sm text-white bg-cobalt-600 hover:bg-cobalt-500 transition-all shadow-lg shadow-cobalt-600/30">
+                        Pedir Proposta GROW
+                    </button>
+                </div>
+
+                <!-- PACOTE PREMIUM -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-display font-extrabold text-sm tracking-wider uppercase text-cobalt-900 bg-slate-100 px-3.5 py-1 rounded-full">
+                                PREMIUM • Transformação
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-slate-900 mb-2">Ecossistema Completo</h3>
+                        <p class="text-sm text-slate-600 mb-6 pb-6 border-b border-slate-100">
+                            Para empresas que pretendem uma transformação abrangente de marca, presença web e comunicação.
+                        </p>
+                        <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-cobalt-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Branding completo e posicionamento</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-cobalt-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Gestão integral de comunicação</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-cobalt-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Produção audiovisual dedicada</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-cobalt-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Websites, landing pages e lojas online</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-cobalt-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Consultoria estratégica contínua</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectPackageAndScroll('Pacote PREMIUM (Transformação)')" class="w-full py-3.5 px-6 rounded-full font-semibold text-sm text-cobalt-600 bg-cobalt-50 hover:bg-cobalt-600 hover:text-white transition-all">
+                        Pedir Proposta PREMIUM
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+7. CREATIVUSS BRAND ROOM & DIFERENCIAIS (SECÇÃO 06)
+    ========================================================== -->
+    <section id="brand-room" class="py-20 lg:py-28 bg-cobalt-600 text-white relative overflow-hidden">
+        <!-- Fundo Enso Gigante Sutil -->
+        <svg viewBox="0 0 400 400" class="w-[650px] h-[650px] text-white/5 absolute -right-40 -top-20 pointer-events-none enso-spin-reverse" fill="none">
+            <path d="M332 112C301 62 246 30 183 30C85 30 6 109 6 207C6 305 85 384 183 384C277 384 354 311 360 219" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="reveal max-w-3xl mb-14">
+                <div class="inline-flex items-center gap-2 text-cobalt-200 font-display font-bold text-sm tracking-widest uppercase mb-3">
+                    <span class="px-2.5 py-1 rounded-md bg-white/10 text-white">06</span>
+                    <span>Inovação na Experiência do Cliente</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-4">
+                    Creativuss Brand Room: o teu espaço digital.
+                </h2>
+                <p class="text-cobalt-100 text-lg leading-relaxed">
+                    Não inventamos tecnologias complicadas — inovamos na forma transparente como acompanhamos cada projecto. Testa abaixo a demonstração interactiva do painel do cliente:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Esquerda: Mockup Funcional do Dashboard Brand Room -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-white text-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-white/20">
+                        <!-- Barra Superior Estilo Browser -->
+                        <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                <span class="ml-2 text-xs font-semibold text-slate-400 hidden sm:inline">hub.creativuss.ao / cliente-demo</span>
+                            </div>
+                            <span class="text-xs font-bold text-cobalt-600 bg-cobalt-50 px-2.5 py-1 rounded-full">
+                                Cliente Activo • Plano GROW
+                            </span>
+                        </div>
+
+                        <!-- Navegação Interna do Mockup -->
+                        <div class="p-5 sm:p-6">
+                            <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-100 pb-4">
+                                <button type="button" onclick="switchHubTab('resultados')" id="hub-btn-resultados" class="hub-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cobalt-600 text-white transition-all">
+                                    📊 Resultados do Mês
+                                </button>
+                                <button type="button" onclick="switchHubTab('aprovar')" id="hub-btn-aprovar" class="hub-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                                    ✅ Aprovar Artes (2)
+                                </button>
+                                <button type="button" onclick="switchHubTab('calendario')" id="hub-btn-calendario" class="hub-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                                    📅 Calendário Editorial
+                                </button>
+                            </div>
+
+                            <!-- Vista 1: Resultados do Mês -->
+                            <div id="hub-view-resultados" class="hub-view">
+                                <div class="grid grid-cols-3 gap-3 mb-6">
+                                    <div class="p-3.5 rounded-2xl bg-cobalt-50 border border-cobalt-100">
+                                        <p class="text-xs text-slate-500 font-medium">Alcance Total</p>
+                                        <p class="font-display font-extrabold text-lg sm:text-2xl text-cobalt-600 mt-0.5">48.2K</p>
+                                        <span class="text-[11px] font-bold text-emerald-600">+34% vs mês ant.</span>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-cobalt-50 border border-cobalt-100">
+                                        <p class="text-xs text-slate-500 font-medium">Interacções</p>
+                                        <p class="font-display font-extrabold text-lg sm:text-2xl text-slate-900 mt-0.5">3.940</p>
+                                        <span class="text-[11px] font-bold text-emerald-600">+18% engajamento</span>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-cobalt-50 border border-cobalt-100">
+                                        <p class="text-xs text-slate-500 font-medium">Contactos Gerados</p>
+                                        <p class="font-display font-extrabold text-lg sm:text-2xl text-cobalt-600 mt-0.5">142</p>
+                                        <span class="text-[11px] font-bold text-emerald-600">WhatsApp & Site</span>
+                                    </div>
+                                </div>
+
+                                <!-- Gráfico de Barras Interactivo -->
+                                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-100">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Crescimento Semanal de Contactos</p>
+                                        <span class="text-xs font-semibold text-cobalt-600">Custo por contacto: -22%</span>
+                                    </div>
+                                    <div class="h-36 flex items-end justify-between gap-3 pt-4 px-2">
+                                        <div class="flex-1 flex flex-col items-center gap-2">
+                                            <div class="w-full bg-cobalt-200 rounded-t-xl chart-bar" style="height: 45%;"></div>
+                                            <span class="text-xs font-medium text-slate-500">Sem 1</span>
+                                        </div>
+                                        <div class="flex-1 flex flex-col items-center gap-2">
+                                            <div class="w-full bg-cobalt-300 rounded-t-xl chart-bar" style="height: 62%;"></div>
+                                            <span class="text-xs font-medium text-slate-500">Sem 2</span>
+                                        </div>
+                                        <div class="flex-1 flex flex-col items-center gap-2">
+                                            <div class="w-full bg-cobalt-400 rounded-t-xl chart-bar" style="height: 55%;"></div>
+                                            <span class="text-xs font-medium text-slate-500">Sem 3</span>
+                                        </div>
+                                        <div class="flex-1 flex flex-col items-center gap-2">
+                                            <div class="w-full bg-cobalt-500 rounded-t-xl chart-bar" style="height: 80%;"></div>
+                                            <span class="text-xs font-medium text-slate-500">Sem 4</span>
+                                        </div>
+                                        <div class="flex-1 flex flex-col items-center gap-2">
+                                            <div class="w-full bg-cobalt-600 rounded-t-xl chart-bar shadow-md" style="height: 98%;"></div>
+                                            <span class="text-xs font-bold text-cobalt-600">Actual</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Vista 2: Aprovar Artes -->
+                            <div id="hub-view-aprovar" class="hub-view hidden space-y-3">
+                                <div class="p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/50">
+                                    <div class="flex items-center gap-3.5">
+                                        <div class="w-12 h-12 rounded-xl bg-cobalt-600 text-white font-display font-bold flex items-center justify-center shrink-0">
+                                            IG
+                                        </div>
+                                        <div>
+                                            <p class="font-display font-bold text-sm text-slate-900">Campanha Lançamento — Carrossel 01</p>
+                                            <p class="text-xs text-slate-500">Formato: Instagram & Facebook • Pronta para revisão</p>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="approveArtItem(this)" class="px-4 py-2 rounded-xl text-xs font-bold bg-cobalt-600 text-white hover:bg-emerald-600 transition-colors shrink-0">
+                                        Aprovar Arte
+                                    </button>
+                                </div>
+
+                                <div class="p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/50">
+                                    <div class="flex items-center gap-3.5">
+                                        <div class="w-12 h-12 rounded-xl bg-cobalt-900 text-white font-display font-bold flex items-center justify-center shrink-0">
+                                            RL
+                                        </div>
+                                        <div>
+                                            <p class="font-display font-bold text-sm text-slate-900">Vídeo Reel — Bastidores & Produto</p>
+                                            <p class="text-xs text-slate-500">Formato: Vídeo 30s Vertical • Legendas incluídas</p>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="approveArtItem(this)" class="px-4 py-2 rounded-xl text-xs font-bold bg-cobalt-600 text-white hover:bg-emerald-600 transition-colors shrink-0">
+                                        Aprovar Vídeo
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Vista 3: Calendário Editorial -->
+                            <div id="hub-view-calendario" class="hub-view hidden space-y-3">
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cobalt-50 border border-cobalt-100">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase text-cobalt-600">Segunda-feira • 10:00</span>
+                                        <p class="font-display font-bold text-sm text-slate-900">Post Educativo: Autoridade & Valor</p>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Agendado</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cobalt-50 border border-cobalt-100">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase text-cobalt-600">Quarta-feira • 18:00</span>
+                                        <p class="font-display font-bold text-sm text-slate-900">Reel Dinâmico: Demonstração de Oferta</p>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700">Em Produção</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cobalt-50 border border-cobalt-100">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase text-cobalt-600">Sexta-feira • 12:30</span>
+                                        <p class="font-display font-bold text-sm text-slate-900">Campanha Tráfego Pago: Chamada Directa</p>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-cobalt-100 text-cobalt-700">Planeado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direita: Os 4 Diferenciais -->
+                <div class="lg:col-span-5 reveal space-y-5">
+                    <div class="p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 hover:bg-white/15 transition-all">
+                        <div class="flex items-start gap-4">
+                            <span class="font-display font-extrabold text-sm px-3 py-1 rounded-lg bg-white text-cobalt-600 shrink-0">01</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white mb-1">Estratégia antes da estética</h3>
+                                <p class="text-sm text-cobalt-100 leading-relaxed">Cada criação nasce de um objectivo claro e de uma análise real do teu mercado.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 hover:bg-white/15 transition-all">
+                        <div class="flex items-start gap-4">
+                            <span class="font-display font-extrabold text-sm px-3 py-1 rounded-lg bg-white text-cobalt-600 shrink-0">02</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white mb-1">Conteúdo com plano</h3>
+                                <p class="text-sm text-cobalt-100 leading-relaxed">Plano editorial com temas, formatos, chamadas para acção e análise — não publicações soltas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 hover:bg-white/15 transition-all">
+                        <div class="flex items-start gap-4">
+                            <span class="font-display font-extrabold text-sm px-3 py-1 rounded-lg bg-white text-cobalt-600 shrink-0">03</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white mb-1">Relatórios com dados</h3>
+                                <p class="text-sm text-cobalt-100 leading-relaxed">Alcance, interacções, contactos gerados e custo por contacto acompanhados mês a mês.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 hover:bg-white/15 transition-all">
+                        <div class="flex items-start gap-4">
+                            <span class="font-display font-extrabold text-sm px-3 py-1 rounded-lg bg-white text-cobalt-600 shrink-0">04</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white mb-1">Campanhas com identidade</h3>
+                                <p class="text-sm text-cobalt-100 leading-relaxed">Conceito, narrativa, visual, vídeo e distribuição pensados como um ecossistema coeso.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+8. MERCADOS QUE SERVIMOS (SECÇÃO 07)
+    ========================================================== -->
+    <section id="mercados" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="reveal max-w-3xl mb-14">
+                <div class="flex items-center gap-3 text-cobalt-600 font-display font-bold text-sm tracking-widest uppercase mb-3">
+                    <span class="px-2.5 py-1 rounded-md bg-cobalt-50">07</span>
+                    <span>Mercados & Segmentos</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight mb-4">
+                    Do empreendedor individual à empresa consolidada.
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Não vendemos soluções genéricas a toda a gente: adaptamos a nossa estratégia à realidade e maturidade de cada sector.
+                </p>
+            </div>
+
+            <!-- Grid dos 5 Segmentos + Cartão CTA -->
+            <div class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Segmento A -->
+                <div class="p-7 rounded-3xl bg-cobalt-50/70 border border-cobalt-100 hover:bg-white hover:shadow-xl hover:border-cobalt-300 transition-all">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cobalt-600 text-white font-display font-extrabold text-sm mb-5">A</span>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Comércio e Retalho</h3>
+                    <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                        Perfumarias, lojas de vestuário, supermercados, lojas tecnológicas e comércio electrónico.
+                    </p>
+                    <div class="pt-3 border-t border-cobalt-100/80">
+                        <span class="text-xs font-bold text-cobalt-700">Foco: Visibilidade, vendas rápidas, branding e campanhas.</span>
+                    </div>
+                </div>
+
+                <!-- Segmento B -->
+                <div class="p-7 rounded-3xl bg-cobalt-50/70 border border-cobalt-100 hover:bg-white hover:shadow-xl hover:border-cobalt-300 transition-all">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cobalt-600 text-white font-display font-extrabold text-sm mb-5">B</span>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Empresas e Instituições</h3>
+                    <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                        Consultoras, empresas de prestação de serviços, organizações e instituições corporativas.
+                    </p>
+                    <div class="pt-3 border-t border-cobalt-100/80">
+                        <span class="text-xs font-bold text-cobalt-700">Foco: Comunicação institucional, websites e posicionamento.</span>
+                    </div>
+                </div>
+
+                <!-- Segmento C -->
+                <div class="p-7 rounded-3xl bg-cobalt-50/70 border border-cobalt-100 hover:bg-white hover:shadow-xl hover:border-cobalt-300 transition-all">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cobalt-600 text-white font-display font-extrabold text-sm mb-5">C</span>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Empreendedores e Startups</h3>
+                    <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                        Negócios em fase de criação, validação de mercado ou expansão comercial.
+                    </p>
+                    <div class="pt-3 border-t border-cobalt-100/80">
+                        <span class="text-xs font-bold text-cobalt-700">Foco: Identidade, lançamento, estratégia e presença digital.</span>
+                    </div>
+                </div>
+
+                <!-- Segmento D -->
+                <div class="p-7 rounded-3xl bg-cobalt-50/70 border border-cobalt-100 hover:bg-white hover:shadow-xl hover:border-cobalt-300 transition-all">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cobalt-600 text-white font-display font-extrabold text-sm mb-5">D</span>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Educação e Formação</h3>
+                    <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                        Escolas, academias, centros de formação profissional e projectos educativos.
+                    </p>
+                    <div class="pt-3 border-t border-cobalt-100/80">
+                        <span class="text-xs font-bold text-cobalt-700">Foco: Captação de alunos, apresentações e plataformas digitais.</span>
+                    </div>
+                </div>
+
+                <!-- Segmento E -->
+                <div class="p-7 rounded-3xl bg-cobalt-50/70 border border-cobalt-100 hover:bg-white hover:shadow-xl hover:border-cobalt-300 transition-all">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cobalt-600 text-white font-display font-extrabold text-sm mb-5">E</span>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Marcas Pessoais</h3>
+                    <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                        Consultores, profissionais liberais, criadores de conteúdo e especialistas de área.
+                    </p>
+                    <div class="pt-3 border-t border-cobalt-100/80">
+                        <span class="text-xs font-bold text-cobalt-700">Foco: Posicionamento, identidade e autoridade digital.</span>
+                    </div>
+                </div>
+
+                <!-- Cartão Solução à Medida -->
+                <div class="p-7 rounded-3xl bg-cobalt-900 text-white flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-cobalt-600 flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl mb-2">A tua marca não cabe numa caixa?</h3>
+                        <p class="text-sm text-cobalt-200 leading-relaxed mb-6">
+                            Falamos sobre o teu desafio específico e montamos uma solução híbrida à medida dos teus objectivos.
+                        </p>
+                    </div>
+                    <a href="#contacto" onclick="selectPackageAndScroll('Solução Personalizada à Medida')" class="inline-flex items-center justify-center gap-2 w-full py-3 px-5 rounded-full bg-white text-cobalt-900 font-bold text-sm hover:bg-cobalt-50 transition-colors">
+                        Montar Solução à Medida
+                        <span>→</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+9. CONTACTO & PEDIDO DE PROPOSTA (SECÇÃO 08)
+    ========================================================== -->
+    <section id="contacto" class="py-20 lg:py-28 bg-cobalt-50 border-t border-cobalt-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Esquerda: Informações & Fundadores -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="flex items-center gap-3 text-cobalt-600 font-display font-bold text-sm tracking-widest uppercase mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-white">08</span>
+                        <span>Vamos Conversar</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight mb-5">
+                        Conta-nos o teu projecto.
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
+                        Respondemos com um diagnóstico inicial e uma proposta ajustada aos objectivos reais da tua marca.
+                    </p>
+
+                    <!-- Canais Directos -->
+                    <div class="space-y-4 mb-10">
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-cobalt-50 text-cobalt-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-slate-400">Localização</p>
+                                <p class="font-display font-bold text-slate-900 text-sm">Luanda, Angola (Atendimento Global)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-100 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-cobalt-50 text-cobalt-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-slate-400">Email Comercial</p>
+                                <p class="font-display font-bold text-slate-900 text-sm">geral@creativuss.ao</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assinatura dos Fundadores -->
+                    <div class="p-6 rounded-3xl bg-cobalt-900 text-white">
+                        <p class="text-xs font-bold uppercase tracking-wider text-cobalt-300 mb-3">Liderança & Estratégia</p>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="font-display font-bold text-base">Leonel Tanga</p>
+                                <p class="text-xs text-cobalt-200">Co-Fundador • Creativuss</p>
+                            </div>
+                            <div class="hidden sm:block w-px h-8 bg-white/15"></div>
+                            <div>
+                                <p class="font-display font-bold text-base">Guilherme Pereira</p>
+                                <p class="text-xs text-cobalt-200">Co-Fundador • Creativuss</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direita: Formulário Interactivo -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100">
+                        <form id="proposal-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">O teu Nome *</label>
+                                    <input type="text" id="client-name" name="name" required placeholder="Ex: Ana Martins"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:bg-white focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/20 transition-all">
+                                </div>
+                                <div>
+                                    <label for="client-brand" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Empresa / Marca *</label>
+                                    <input type="text" id="client-brand" name="brand" required placeholder="Ex: Perfumaria Essência"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:bg-white focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/20 transition-all">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="client-contact" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">WhatsApp ou Email *</label>
+                                    <input type="text" id="client-contact" name="contact" required placeholder="Ex: +244 923 000 000"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:bg-white focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/20 transition-all">
+                                </div>
+                                <div>
+                                    <label for="client-interest" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Pacote ou Área de Interesse</label>
+                                    <select id="client-interest" name="interest"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:bg-white focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/20 transition-all">
+                                        <option value="Pacote GROW (Crescimento)">Pacote GROW (Crescimento) — Mais Escolhido</option>
+                                        <option value="Pacote START (Presença)">Pacote START (Presença)</option>
+                                        <option value="Pacote PREMIUM (Transformação)">Pacote PREMIUM (Transformação)</option>
+                                        <option value="01. Branding & Design">01. Branding & Design</option>
+                                        <option value="02. Marketing & Digital">02. Marketing & Digital</option>
+                                        <option value="03. Creative Production">03. Creative Production</option>
+                                        <option value="04. Digital Experience (Web/Lojas)">04. Digital Experience (Web/Lojas)</option>
+                                        <option value="05. Strategy & Intelligence">05. Strategy & Intelligence</option>
+                                        <option value="Solução Personalizada à Medida">Solução Personalizada à Medida</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="client-message" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Sobre o Projecto & Objectivos *</label>
+                                <textarea id="client-message" name="message" rows="4" required placeholder="Conta-nos brevemente o que a tua marca precisa de alcançar nos próximos meses..."
+                                    class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:bg-white focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/20 transition-all"></textarea>
+                            </div>
+
+                            <!-- Mensagem de Erro de Validação -->
+                            <div id="form-error" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                                Por favor, preenche os campos obrigatórios (Nome, Marca, Contacto e Mensagem) para prepararmos a tua proposta.
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-8 rounded-full font-display font-bold text-base text-white bg-cobalt-600 hover:bg-cobalt-900 transition-all shadow-lg shadow-cobalt-600/25 flex items-center justify-center gap-2">
+                                Enviar Pedido de Proposta
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </form>
+
+                        <!-- Caixa de Confirmação Após Envio -->
+                        <div id="form-success" class="hidden text-center py-6 space-y-5">
+                            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-extrabold text-2xl text-slate-900 mb-2">Pedido registado com sucesso!</h3>
+                                <p class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                                    Obrigado, <span id="confirm-name" class="font-bold text-slate-900"></span>. A equipa da Creativuss já tem os dados para <span id="confirm-brand" class="font-bold text-cobalt-600"></span>.
+                                </p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                                <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all shadow-md">
+                                    Iniciar Conversa no WhatsApp
+                                </a>
+                                <button type="button" onclick="resetProposalForm()" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-all">
+                                    Enviar Outro Pedido
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+    <footer class="bg-cobalt-900 text-white py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <svg viewBox="0 0 120 120" class="w-10 h-10 text-white" fill="none">
+                        <path d="M98.5 34.2C89.2 19.6 72.8 10 54.2 10C25.4 10 2 33.4 2 62.2C2 91 25.4 114.4 54.2 114.4C81.8 114.4 104.4 93.1 106.3 66" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+                        <path d="M93.8 29.5C83.5 17.8 68.4 12.2 52.8 13.5C27.5 15.6 8.2 37.2 8.2 62.5C8.2 88.2 29.1 109.1 54.8 109.1C79.4 109.1 99.6 90 101.2 65.8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="180 12 45 8"/>
+                    </svg>
+                    <div>
+                        <span class="font-display font-extrabold text-2xl tracking-tight">Creativuss.</span>
+                        <p class="text-xs text-cobalt-200">Transformar ideias em projectos concretos.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-6 text-sm text-cobalt-200">
+                    <a href="#quem-somos" class="hover:text-white transition-colors">Quem Somos</a>
+                    <a href="#servicos" class="hover:text-white transition-colors">Serviços</a>
+                    <a href="#projectos" class="hover:text-white transition-colors">Projectos</a>
+                    <a href="#processo" class="hover:text-white transition-colors">Processo</a>
+                    <a href="#pacotes" class="hover:text-white transition-colors">Pacotes</a>
+                    <a href="#brand-room" class="hover:text-white transition-colors">Brand Room</a>
+                    <a href="#mercados" class="hover:text-white transition-colors">Mercados</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cobalt-300">
+                <p>© 2026 Creativuss — Agência de Estratégia Criativa e Soluções Digitais. Todos os direitos reservados.</p>
+                <p>Leonel Tanga & Guilherme Pereira • Luanda, Angola</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT INTERACTIVO
+    ========================================================== -->
+    <script>
+        // Dados das 5 Áreas de Serviços (Extraídos do Portefólio Creativuss 2026)
+        const servicesData = [
+            {
+                number: "01",
+                title: "Branding & Design",
+                headline: "Marcas com personalidade e consistência.",
+                description: "A identidade certa faz o teu negócio ser reconhecido, lembrado e escolhido. Desenhamos a marca e todo o sistema visual que a mantém coerente em qualquer ponto de contacto.",
+                idealFor: "Negócios em lançamento e empresas que querem renovar a imagem e comunicar com mais profissionalismo.",
+                items: [
+                    "Logótipos e identidade visual completa",
+                    "Naming e posicionamento estratégico",
+                    "Manual de normas da marca",
+                    "Materiais corporativos e papelaria",
+                    "Rebranding e modernização visual",
+                    "Artes publicitárias e banners"
+                ]
+            },
+            {
+                number: "02",
+                title: "Marketing & Digital",
+                headline: "Presença constante que gera contactos.",
+                description: "Planeamos e gerimos a tua comunicação digital com objectivos comerciais claros, calendário estruturado e análise de resultados — nunca apenas publicações soltas.",
+                idealFor: "Marcas que querem aumentar a visibilidade, manter presença profissional e conquistar mais clientes.",
+                items: [
+                    "Gestão estratégica de redes sociais",
+                    "Plano e calendário editorial mensal",
+                    "Campanhas de tráfego pago (Meta & Google)",
+                    "Copywriting persuasivo para vendas",
+                    "Gestão activa de comunidades",
+                    "Relatórios mensais de desempenho"
+                ]
+            },
+            {
+                number: "03",
+                title: "Creative Production",
+                headline: "Conteúdo visual que prende a atenção.",
+                description: "Produzimos fotografia e vídeo com direcção criativa alinhada ao posicionamento da marca, elevando a percepção de valor dos teus produtos e serviços.",
+                idealFor: "Empresas que precisam de conteúdo profissional para redes sociais, campanhas e eventos empresariais.",
+                items: [
+                    "Fotografia comercial e de produto",
+                    "Reels e vídeos curtos dinâmicos",
+                    "Vídeos publicitários e institucionais",
+                    "Conteúdos corporativos para equipas",
+                    "Cobertura audiovisual de eventos",
+                    "Comunicação visual para eventos"
+                ]
+            },
+            {
+                number: "04",
+                title: "Digital Experience",
+                headline: "Experiências digitais que convertem.",
+                description: "Criamos os espaços digitais onde os clientes te encontram, conhecem a tua autoridade e compram, com design moderno, velocidade e foco na experiência de utilização.",
+                idealFor: "Negócios que precisam de presença online profissional, vender na internet ou apresentar-se melhor.",
+                items: [
+                    "Websites institucionais responsivos",
+                    "Landing pages de alta conversão",
+                    "Lojas online e catálogos digitais",
+                    "Design de interfaces UX/UI",
+                    "Apresentações empresariais (Pitch/Profile)",
+                    "Apresentações académicas de alto impacto"
+                ]
+            },
+            {
+                number: "05",
+                title: "Strategy & Intelligence",
+                headline: "Decidir bem antes de criar.",
+                description: "Analisamos o mercado, a concorrência e o comportamento do teu público para garantir que cada investimento criativo tenha um propósito claro e retorno esperado.",
+                idealFor: "Marcas em fase de decisão, expansão ou transformação que querem clareza antes de investir.",
+                items: [
+                    "Diagnóstico completo de marca",
+                    "Pesquisa de mercado e tendências",
+                    "Análise detalhada da concorrência",
+                    "Definição de posicionamento",
+                    "Consultoria criativa dedicada",
+                    "Estratégia comercial e funil de vendas"
+                ]
+            }
+        ];
+
+        // Renderizar o detalhe do serviço seleccionado
+        function renderServiceDetail(index) {
+            const service = servicesData[index];
+            const container = document.getElementById('service-detail-card');
+            
+            const itemsHtml = service.items.map(item => `
+                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-cobalt-50/70 border border-cobalt-100/80">
+                    <span class="w-6 h-6 rounded-lg bg-cobalt-600 text-white flex items-center justify-center shrink-0">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                    </span>
+                    <span class="text-sm font-medium text-slate-800">${item}</span>
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cobalt-50 text-cobalt-600 font-display font-extrabold text-xs uppercase tracking-wider mb-4">
+                            Área ${service.number} • ${service.title}
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-4 leading-tight">
+                            ${service.headline}
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                            ${service.description}
+                        </p>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 mb-6">
+                            <p class="text-xs font-bold uppercase tracking-wider text-cobalt-600 mb-1">Ideal Para</p>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${service.idealFor}</p>
+                        </div>
+                        <button type="button" onclick="selectPackageAndScroll('${service.number}. ${service.title}')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-cobalt-600 hover:bg-cobalt-900 text-white font-semibold text-sm transition-all shadow-md shadow-cobalt-600/20">
+                            Falar sobre ${service.title}
+                            <span>→</span>
+                        </button>
+                    </div>
+                    <div class="lg:col-span-7">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">O que entregamos nesta área</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Configurar eventos das Tabs de Serviços
+        document.querySelectorAll('.service-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.getAttribute('data-service'), 10);
+                
+                document.querySelectorAll('.service-tab-btn').forEach(b => {
+                    b.classList.remove('bg-cobalt-600', 'text-white', 'shadow-lg', 'shadow-cobalt-600/20', 'border-cobalt-600');
+                    b.classList.add('bg-white', 'text-slate-800', 'border-slate-200/80');
+                    const badge = b.querySelector('span');
+                    badge.classList.remove('bg-white/20');
+                    badge.classList.add('bg-cobalt-50', 'text-cobalt-600');
+                });
+
+                btn.classList.remove('bg-white', 'text-slate-800', 'border-slate-200/80');
+                btn.classList.add('bg-cobalt-600', 'text-white', 'shadow-lg', 'shadow-cobalt-600/20', 'border-cobalt-600');
+                const activeBadge = btn.querySelector('span');
+                activeBadge.classList.remove('bg-cobalt-50', 'text-cobalt-600');
+                activeBadge.classList.add('bg-white/20');
+
+                renderServiceDetail(idx);
+            });
+        });
+
+        // Inicializar primeira área
+        renderServiceDetail(0);
+
+        // Interactividade do Mockup Creativuss Brand Room
+        function switchHubTab(tabName) {
+            document.querySelectorAll('.hub-view').forEach(view => view.classList.add('hidden'));
+            document.getElementById(`hub-view-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.hub-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-cobalt-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+
+            const activeBtn = document.getElementById(`hub-btn-${tabName}`);
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+            activeBtn.classList.add('bg-cobalt-600', 'text-white');
+        }
+
+        function approveArtItem(button) {
+            button.textContent = "✓ Aprovado";
+            button.classList.remove('bg-cobalt-600', 'hover:bg-emerald-600');
+            button.classList.add('bg-emerald-600', 'cursor-default');
+            button.disabled = true;
+        }
+
+        // Pré-seleccionar Pacote/Serviço e fazer scroll suave para o formulário
+        function selectPackageAndScroll(optionValue) {
+            const selectEl = document.getElementById('client-interest');
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (selectEl.options[i].value === optionValue) {
+                    selectEl.selectedIndex = i;
+                    break;
+                }
+            }
+            const contactSection = document.getElementById('contacto');
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('client-name').focus();
+            }, 600);
+        }
+
+        // Validação e Submissão do Formulário de Proposta
+        const proposalForm = document.getElementById('proposal-form');
+        proposalForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('client-name').value.trim();
+            const brand = document.getElementById('client-brand').value.trim();
+            const contact = document.getElementById('client-contact').value.trim();
+            const interest = document.getElementById('client-interest').value;
+            const message = document.getElementById('client-message').value.trim();
+            const errorBox = document.getElementById('form-error');
+
+            if (!name || !brand || !contact || !message) {
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+            document.getElementById('confirm-name').textContent = name;
+            document.getElementById('confirm-brand').textContent = brand;
+
+            // Criar mensagem formatada para WhatsApp
+            const whatsappText = encodeURIComponent(
+                `Olá equipa Creativuss! 👋\n\n` +
+                `*Nome:* ${name}\n` +
+                `*Marca/Empresa:* ${brand}\n` +
+                `*Contacto:* ${contact}\n` +
+                `*Interesse:* ${interest}\n` +
+                `*Objectivo:* ${message}`
+            );
+            document.getElementById('whatsapp-direct-link').href = `https://wa.me/244900000000?text=${whatsappText}`;
+
+            proposalForm.classList.add('hidden');
+            document.getElementById('form-success').classList.remove('hidden');
+        });
+
+        function resetProposalForm() {
+            proposalForm.reset();
+            document.getElementById('form-success').classList.add('hidden');
+            proposalForm.classList.remove('hidden');
+        }
+
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // Barra de Progresso de Scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scroll-progress').style.width = `${progress}%`;
+        });
+
+        // Animações Suaves ao Fazer Scroll (IntersectionObserver)
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
